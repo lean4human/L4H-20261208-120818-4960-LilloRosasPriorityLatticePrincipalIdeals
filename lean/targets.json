@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120818-4960-LilloRosasPriorityLatticePrincipalIdeals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, determine exactly how many distinct principal ideals of the priority lattice $\\Pi(n)$ are order-isomorphic to $\\Pi(m)$ for some integer $1\\le m\\le n$. Use the convention in §3.2 that the whole lattice is excluded. Thus the ideals counted are $I_x=\\{y\\in\\Pi(n):y\\le x\\}$ with $x\\ne\\hat{1}$. Write $C_r(n)$ for the number of such proper ideals isomorphic to $\\Pi(m)$ for some $r\\le m\\le n$, where $r\\in\\{0,1\\}$, and $A_r(n)$ for the analogous number allowing $x=\\hat{1}$. Prove the exact totals\n$$C_1(n)=(n-1)^2,\\qquad C_0(n)=n^2-n+1,$$\n$$A_1(n)=(n-1)^2+1,\\qquad A_0(n)=n^2-n+2.$$\nThe latter gives the printed sequence $2,4,8,14,22,32,44,\\ldots$ starting at $n=1$. The first equality answers the first sentence of the question, with the whole-lattice convention of §3.2. Each count counts a qualifying ideal once, even if it has more than one witness $m$. The paper also prints the conjectural expression $n^2+n+2$, which differs from the displayed sequence at the stated indexing.",
+          "title": "Lillo and Rosas’s Question 3 on principal ideals of the priority lattice",
+          "value": "Exact counts identify how many lower intervals of the priority lattice themselves have the priority-lattice order type. The four totals settle the question under its printed bounds and whole-lattice convention and explain the initial data and index shift."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，精确求出优先格 $\\Pi(n)$ 中与某个 $\\Pi(m)$（整数 $1\\le m\\le n$）序同构的不同主理想总数。遵循第 3.2 节排除整个格的约定，计入的主理想为 $I_x=\\{y\\in\\Pi(n):y\\le x\\}$，其中 $x\\ne\\hat{1}$。对 $r\\in\\{0,1\\}$，记 $C_r(n)$ 为与某个 $\\Pi(m)$（$r\\le m\\le n$）序同构的真主理想数，记 $A_r(n)$ 为相应允许 $x=\\hat{1}$ 的计数。证明精确公式\n$$C_1(n)=(n-1)^2,\\qquad C_0(n)=n^2-n+1,$$\n$$A_1(n)=(n-1)^2+1,\\qquad A_0(n)=n^2-n+2.$$\n最后一个公式给出原文从 $n=1$ 开始列出的序列 $2,4,8,14,22,32,44,\\ldots$。第一个等式回答首句问题，并满足第 3.2 节排除整个格的约定。每个符合条件的理想恰计一次，即使存在多个合适的 $m$。原文还印有猜测公式 $n^2+n+2$，按所标下标与列出的序列存在差异。",
+          "title": "Lillo 与 Rosas 问题 3：优先格中同构于优先格的主理想计数",
+          "value": "精确计数确定优先格中具有优先格序型的主下区间数量。四个公式共同回答原文首问、解释排除整个格的约定与所列序列，并说明下标偏移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adrián Lillo",
+          "Mercedes Rosas"
+        ],
+        "locator": "arXiv:2603.28905v1, §6 item 3, p. 24, first question (1 ≤ m ≤ n) and the immediately following definition and sequence for γₙ (m ≤ n). §3.2, p. 7, explicitly excludes Π(n) itself.",
+        "path": "README.md",
+        "prior_credit": "Lillo and Rosas posed the counting question, gave initial data 2,4,8,14,22,32,44 and suggested n²+n+2. TrureTuring contributors proved the top-inclusive counts for m ≥ 0 and m ≥ 1 in PrincipalIdeals.result at 319003fd4fb142c40fd66dcc33ac1295944461b1. The present formal bridge transports all ideal isomorphisms to the stated parent-map model and proves that removing the unique qualifying top ideal subtracts one in each convention.",
+        "revision": "9248fbef1d96c457ca4154afefbfd2ed9021a561",
+        "sha256": "f4bdf0c42751e1de0c61578e23350ea83771d577f16e9c3ab0da85bdd792b240"
+      },
+      "state": "preparing",
+      "target_digest": "d6d7c46d798560ef4f01e462a6be7be3e084b04ffb5bad9f4e18c1a02193bda3"
+    }
+  }
 }
