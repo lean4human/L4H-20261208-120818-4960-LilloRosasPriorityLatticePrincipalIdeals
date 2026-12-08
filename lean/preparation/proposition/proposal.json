@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$",
+      "id": "positive-orders",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The priority forests on $\\{0,\\ldots,n\\}$ are rooted forests with every parent smaller than its child and each connected component an interval of integers.",
+      "id": "priority-forests",
+      "lean_fragment": "  parent : Fin (n + 1) → Option (Fin (n + 1))\n  increasing : ∀ v p, parent v = some p → p < v\n  intervals : ∀ u v w : Fin (n + 1), u ≤ v → v ≤ w →\n    Relation.EqvGen (fun a b => parent b = some a) u w →\n    Relation.EqvGen (fun a b => parent b = some a) u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their order is inclusion of edge sets, with a new greatest element $\\hat{1}$ adjoined to form $\\Pi(n)$.",
+      "id": "priority-lattice",
+      "lean_fragment": "instance (n : ℕ) : PartialOrder (LilloRosasPriorityForest n) :=\n  PartialOrder.lift LilloRosasPriorityForest.edges lilloRosasEdgesInjective\n\n/-- The priority lattice Π(n), ordered by edge inclusion with one extra greatest element. -/\nabbrev LilloRosasPi (n : ℕ) := WithTop (LilloRosasPriorityForest n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each count counts a qualifying ideal once, even if it has more than one witness $m$.",
+      "id": "qualifying-ideals",
+      "lean_fragment": "def lilloRosasQualifies (n lower : ℕ) (x : LilloRosasPi n) : Prop :=\n  ∃ m : ℕ, lower ≤ m ∧ m ≤ n ∧ Nonempty (Set.Iic x ≃o LilloRosasPi m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first equality answers the first sentence of the question, with the whole-lattice convention of §3.2.",
+      "id": "proper-positive-count",
+      "lean_fragment": "Nat.card (LilloRosasProperIdeals n 1) = (n - 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The latter gives the printed sequence $2,4,8,14,22,32,44,\\ldots$ starting at $n=1$.",
+      "id": "other-conventions",
+      "lean_fragment": "Nat.card (LilloRosasProperIdeals n 0) = n ^ 2 - n + 1 ∧\n    Nat.card (LilloRosasAllIdeals n 1) = (n - 1) ^ 2 + 1 ∧\n    Nat.card (LilloRosasAllIdeals n 0) = n ^ 2 - n + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9248fbef1d96c457ca4154afefbfd2ed9021a561",
+  "reading": {
+    "en": {
+      "contribution": "The exact count of proper ideals with positive witness index is (n − 1)². Three additional formulas explain how allowing index zero and including the greatest element affect the count.",
+      "credit": "Adrián Lillo and Mercedes Rosas posed the question in The Priority Lattice, arXiv:2603.28905v1 (2026), §6 item 3, p. 24. They supplied the sequence and suggested a quadratic. The TrureTuring contributors proved the two counts that include the greatest element in PrincipalIdeals.result at 319003fd4fb142c40fd66dcc33ac1295944461b1. The Lean4Human proof transports the order types and removes the unique qualifying top ideal.",
+      "motivation": "The authors ask how many principal ideals of the priority lattice have a priority lattice as their order type.",
+      "statement": "For every integer $n\\ge 1$, determine exactly how many distinct principal ideals of the priority lattice $\\Pi(n)$ are order-isomorphic to $\\Pi(m)$ for some integer $1\\le m\\le n$. Use the convention in §3.2 that the whole lattice is excluded. Thus the ideals counted are $I_x=\\{y\\in\\Pi(n):y\\le x\\}$ with $x\\ne\\hat{1}$. Write $C_r(n)$ for the number of such proper ideals isomorphic to $\\Pi(m)$ for some $r\\le m\\le n$, where $r\\in\\{0,1\\}$, and $A_r(n)$ for the analogous number allowing $x=\\hat{1}$. Prove the exact totals\n$$C_1(n)=(n-1)^2,\\qquad C_0(n)=n^2-n+1,$$\n$$A_1(n)=(n-1)^2+1,\\qquad A_0(n)=n^2-n+2.$$\nThe latter gives the printed sequence $2,4,8,14,22,32,44,\\ldots$ starting at $n=1$. The first equality answers the first sentence of the question, with the whole-lattice convention of §3.2. Each count counts a qualifying ideal once, even if it has more than one witness $m$. The paper also prints the conjectural expression $n^2+n+2$, which differs from the displayed sequence at the stated indexing.",
+      "title": "Lillo and Rosas’s Question 3 on principal ideals of the priority lattice"
+    },
+    "zh": {
+      "contribution": "真主理想且同构目标下标为正时，精确计数为 (n − 1)²。其余三个公式给出允许下标为零及计入最大元时的计数。",
+      "credit": "Adrián Lillo 与 Mercedes Rosas 在 2026 年预印本第 6 节第 3 项提出问题并给出初始数据。TrureTuring 固定声明 PrincipalIdeals.result 证明两个计入最大元的计数。本站证明传递序同构，并剔除唯一由最大元生成的主理想。",
+      "motivation": "原作者问优先格中有多少个主理想本身具有优先格的序型。",
+      "statement": "对每个整数 $n\\ge 1$，精确求出优先格 $\\Pi(n)$ 中与某个 $\\Pi(m)$（整数 $1\\le m\\le n$）序同构的不同主理想总数。遵循第 3.2 节排除整个格的约定，计入的主理想为 $I_x=\\{y\\in\\Pi(n):y\\le x\\}$，其中 $x\\ne\\hat{1}$。对 $r\\in\\{0,1\\}$，记 $C_r(n)$ 为与某个 $\\Pi(m)$（$r\\le m\\le n$）序同构的真主理想数，记 $A_r(n)$ 为相应允许 $x=\\hat{1}$ 的计数。证明精确公式\n$$C_1(n)=(n-1)^2,\\qquad C_0(n)=n^2-n+1,$$\n$$A_1(n)=(n-1)^2+1,\\qquad A_0(n)=n^2-n+2.$$\n最后一个公式给出原文从 $n=1$ 开始列出的序列 $2,4,8,14,22,32,44,\\ldots$。第一个等式回答首句问题，并满足第 3.2 节排除整个格的约定。每个符合条件的理想恰计一次，即使存在多个合适的 $m$。原文还印有猜测公式 $n^2+n+2$，按所标下标与列出的序列存在差异。",
+      "title": "Lillo 与 Rosas 问题 3：优先格中同构于优先格的主理想计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120818-4960-LilloRosasPriorityLatticePrincipalIdeals",
+  "review_scope": {
+    "boundary_cases": "At n = 1, Π(1) is a three-element chain and Π(0) is a two-element chain. The four counts in theorem order are 0, 1, 1 and 2.",
+    "correspondence": {
+      "conclusion": "The primary count is (n − 1)², with three further exact counts for the other conventions.",
+      "correspondence": "Each lower interval has a unique generator. Existence of an order isomorphism to Π(m) is tested on that interval as a predicate on generators.",
+      "definitions": "Increasing rooted forests with interval components are encoded by partial parent maps. Edge inclusion and WithTop give Π(n).",
+      "hypotheses": "For every positive n, the primary count uses 1 ≤ m ≤ n and proper principal ideals.",
+      "reviewer": "site-review-B32xNFXBTq9TRZDjT2WrQPuJ3xohC4VuX2gbwturM2Q",
+      "scope": "Section 6 item 3 first asks for 1 ≤ m ≤ n, and §3.2 excludes the whole lattice. Its following γₙ sentence allows the nonnegative index m = 0 by §2. The four counts make both choices explicit and explain the numerical data. The upper-interval question in the same item and the questions in items 1, 2 and 4 have separate mathematical targets.",
+      "source_statement": "The Priority Lattice, arXiv:2603.28905v1, §6 item 3, p. 24, first question and following γₙ data, using §3.2, p. 7."
+    },
+    "dependencies": "The frozen target has only Mathlib imports. The independent Lean build checks the proof adapter against the formal frozen target and the upstream module at its full commit.",
+    "domains": "Fin (n + 1) is the label set of a priority forest. Both indices are natural numbers. The target counts finite generator subtypes.",
+    "nonvacuity": "Every n ≥ 1 is allowed. At n = 2 the ideal generated by the tree with edges (0,1) and (0,2) is a three-element chain, so it contributes to the strict positive-index count.",
+    "preparer": "site-publication-9248fbef1d96c457ca4154afefbfd2ed9021a561",
+    "reviewer": "site-review-B32xNFXBTq9TRZDjT2WrQPuJ3xohC4VuX2gbwturM2Q",
+    "source_sha256": "f4bdf0c42751e1de0c61578e23350ea83771d577f16e9c3ab0da85bdd792b240",
+    "target_digest": "d6d7c46d798560ef4f01e462a6be7be3e084b04ffb5bad9f4e18c1a02193bda3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adrián Lillo",
+      "Mercedes Rosas"
+    ],
+    "locator": "arXiv:2603.28905v1, §6 item 3, p. 24, first question (1 ≤ m ≤ n) and the immediately following definition and sequence for γₙ (m ≤ n). §3.2, p. 7, explicitly excludes Π(n) itself.",
+    "path": "README.md",
+    "prior_credit": "Lillo and Rosas posed the counting question, gave initial data 2,4,8,14,22,32,44 and suggested n²+n+2. TrureTuring contributors proved the top-inclusive counts for m ≥ 0 and m ≥ 1 in PrincipalIdeals.result at 319003fd4fb142c40fd66dcc33ac1295944461b1. The present formal bridge transports all ideal isomorphisms to the stated parent-map model and proves that removing the unique qualifying top ideal subtracts one in each convention.",
+    "revision": "9248fbef1d96c457ca4154afefbfd2ed9021a561",
+    "sha256": "f4bdf0c42751e1de0c61578e23350ea83771d577f16e9c3ab0da85bdd792b240"
+  },
+  "source_digest": "f4bdf0c42751e1de0c61578e23350ea83771d577f16e9c3ab0da85bdd792b240",
+  "sources": {
+    "README.md": {
+      "sha256": "f4bdf0c42751e1de0c61578e23350ea83771d577f16e9c3ab0da85bdd792b240"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.SetTheory.Cardinal.NatCard\nimport Mathlib.Data.Fintype.WithTopBot\nimport Mathlib.Order.Interval.Set.OrderIso\n\n/-- A priority forest on the labels 0 through n, encoded by its parents.\nThe equivalence relation generated by the parent edges describes connected components. -/\nstructure LilloRosasPriorityForest (n : ℕ) where\n  parent : Fin (n + 1) → Option (Fin (n + 1))\n  increasing : ∀ v p, parent v = some p → p < v\n  intervals : ∀ u v w : Fin (n + 1), u ≤ v → v ≤ w →\n    Relation.EqvGen (fun a b => parent b = some a) u w →\n    Relation.EqvGen (fun a b => parent b = some a) u v\n\n/-- Each edge is written with the parent first and the child second. -/\ndef LilloRosasPriorityForest.edges {n : ℕ} (forest : LilloRosasPriorityForest n) :\n    Set (Fin (n + 1) × Fin (n + 1)) :=\n  {edge | forest.parent edge.2 = some edge.1}\n\nprivate theorem lilloRosasEdgesInjective {n : ℕ} :\n    Function.Injective (@LilloRosasPriorityForest.edges n) := by\n  intro first second sameEdges\n  have sameParent : first.parent = second.parent := by\n    funext vertex\n    cases firstParent : first.parent vertex with\n    | none =>\n      cases secondParent : second.parent vertex with\n      | none => rfl\n      | some p =>\n        have member : (p, vertex) ∈ second.edges := secondParent\n        rw [← sameEdges] at member\n        change first.parent vertex = some p at member\n        rw [firstParent] at member\n        cases member\n    | some p =>\n      have member : (p, vertex) ∈ first.edges := firstParent\n      rw [sameEdges] at member\n      exact (show second.parent vertex = some p from member).symm\n  cases first\n  cases second\n  cases sameParent\n  rfl\n\ninstance (n : ℕ) : PartialOrder (LilloRosasPriorityForest n) :=\n  PartialOrder.lift LilloRosasPriorityForest.edges lilloRosasEdgesInjective\n\n/-- The priority lattice Π(n), ordered by edge inclusion with one extra greatest element. -/\nabbrev LilloRosasPi (n : ℕ) := WithTop (LilloRosasPriorityForest n)\n\n/-- There are only finitely many parent maps on the fixed vertex set. -/\ninstance (n : ℕ) : Finite (LilloRosasPriorityForest n) :=\n  Finite.of_injective LilloRosasPriorityForest.parent (by\n    intro first second sameParent\n    cases first\n    cases second\n    cases sameParent\n    rfl)\n\n/-- A generator qualifies when its principal downset has the required order type.\nThe minimum allowed index is `lower` (zero or one in the two readings). -/\ndef lilloRosasQualifies (n lower : ℕ) (x : LilloRosasPi n) : Prop :=\n  ∃ m : ℕ, lower ≤ m ∧ m ≤ n ∧ Nonempty (Set.Iic x ≃o LilloRosasPi m)\n\n/-- The set of qualifying generators with the whole lattice excluded, as in §3.2. -/\nabbrev LilloRosasProperIdeals (n lower : ℕ) :=\n  {x : LilloRosasPi n // x ≠ ⊤ ∧ lilloRosasQualifies n lower x}\n\n/-- Qualifying generators under the convention that includes the top ideal. -/\nabbrev LilloRosasAllIdeals (n lower : ℕ) :=\n  {x : LilloRosasPi n // lilloRosasQualifies n lower x}\n\n/-- The exact count for the printed question comes first, followed by the\nzero-allowed variant and the two top-inclusive counts. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    Nat.card (LilloRosasProperIdeals n 1) = (n - 1) ^ 2 ∧\n    Nat.card (LilloRosasProperIdeals n 0) = n ^ 2 - n + 1 ∧\n    Nat.card (LilloRosasAllIdeals n 1) = (n - 1) ^ 2 + 1 ∧\n    Nat.card (LilloRosasAllIdeals n 0) = n ^ 2 - n + 2\n",
+    "state": "preparing",
+    "target_digest": "d6d7c46d798560ef4f01e462a6be7be3e084b04ffb5bad9f4e18c1a02193bda3"
+  },
+  "target_id": "proposition"
+}
